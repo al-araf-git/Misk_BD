@@ -55,7 +55,7 @@
   .written{--w:114%;mask-image:linear-gradient(to left,#000 calc(var(--w) - 14%),transparent var(--w));-webkit-mask-image:linear-gradient(to left,#000 calc(var(--w) - 14%),transparent var(--w))}
 
   /* Scent names: the drop fills with that oil when chosen */
-  .scent{--fill:0;display:inline-flex;align-items:center;gap:.42em;text-align:left;font-family:var(--font-display);font-size:clamp(1.6rem,2.9vw,2.6rem);line-height:1.15;padding:.2em 0}
+  .scent{--fill:0;display:inline-flex;align-items:center;gap:.42em;text-align:left;font-family:var(--font-display);font-size:clamp(1.6rem,2.9vw,2.6rem);line-height:1.15;padding:.2em 0;min-height:2.75rem}
   .scent svg{width:.62em;height:.86em;flex:none;overflow:visible}
   .scent .oil{fill:var(--oil);transform:translateY(calc((1 - var(--fill))*32px));transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
   .scent .rim{fill:none;stroke:currentColor;stroke-width:1.6}
@@ -68,7 +68,7 @@
   .family-photo.is-on{clip-path:inset(0)}
   .family-photo.was-on{clip-path:inset(0);transition:none}
 
-  .add{border-radius:999px;border:1.5px solid currentColor;padding:.5rem 1.15rem .4rem;line-height:1.3;white-space:nowrap;transition:background-color .25s,color .25s}
+  .add{border-radius:999px;border:1.5px solid currentColor;padding:.55rem 1.15rem .45rem;min-height:2.75rem;line-height:1.3;white-space:nowrap;transition:background-color .25s,color .25s}
   .add::before{content:"Add to list"}
   .add[aria-pressed=true]::before{content:"On your list"}
   .on-dark.add:hover,.on-dark.add[aria-pressed=true]{background:var(--color-paper);color:var(--color-ink)}
@@ -82,4 +82,33 @@
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+/* Top bar on phones: sized from the screen width, so it fits even with enlarged system text */
+@media (max-width:639px){
+  .site-head > div{gap:3vw}
+  .site-head > div > a svg{height:min(1.25rem,5vw)}
+  .site-head nav{gap:min(1rem,3.4vw);font-size:min(1rem,4.9vw);white-space:nowrap}
+  .site-head > div a:not(.hidden){display:flex;align-items:center;min-height:2.75rem;padding-block:0}
+}
+@media (orientation:portrait) and (max-height:620px){
+  #mark-slot{height:34svh}
+  #hero h1{font-size:2rem}
+  #hero h1 + p{margin-top:.75rem;font-size:1rem}
+}
+
+/* Phones held sideways: logo beside the headline, slimmer bar under the box */
+@media (orientation:landscape) and (max-height:500px){
+  #hero{flex-direction:row-reverse;align-items:center}
+  #hero > div:nth-of-type(1){flex:0 0 40%;height:100svh;padding-top:2.5rem}
+  #hero > div:nth-of-type(2){flex:0 0 60%;padding-top:3rem;padding-bottom:0}
+  #mark-slot{height:74svh}
+  #hero h1{font-size:clamp(1.9rem,10.5vh,2.8rem);max-width:17ch}
+  #hero h1 + p{margin-top:.75rem;font-size:1rem}
+  #hero h1 ~ a{margin-top:1rem}
+  #chest-title{top:6%}
+  #chest-bar{min-height:0;padding-block:.6rem}
+  #chest-name{font-size:1.4rem}
+  #chest-note{margin-top:0;font-size:1rem}
+  #hadith,#attars,#burners,#reviews,#bakhoor > div{padding-block:4rem}
 }

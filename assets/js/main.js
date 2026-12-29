@@ -209,7 +209,7 @@
     var y = scrollY;
     if (Math.abs(y - last) < 6) return;
     head.classList.toggle('is-away', y > last && y > 120);
-    head.classList.toggle('is-solid', y > innerHeight * .6);
+    head.classList.toggle('is-solid', y > 8);
     last = y;
   }, { passive: true });
 
