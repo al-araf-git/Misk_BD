@@ -1,0 +1,24 @@
+{
+  "name": "misk-bd",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o assets/css/site.css --minify",
+    "dev": "tailwindcss -i src/input.css -o assets/css/site.css --watch",
+    "build:site": "npm run build && rm -rf dist && mkdir dist && cp -r index.html assets dist/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@fontsource-variable/anek-bangla": "^6.0.0",
+    "@fontsource-variable/anek-latin": "^6.0.1",
+    "@fontsource/amiri": "^6.0.0",
+    "@fontsource/bona-nova": "^6.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "gsap": "^3.15.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}

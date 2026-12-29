@@ -1,0 +1,85 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../assets/js/main.js";
+
+@font-face{font-family:"Bona Nova";src:url(../fonts/bona-nova-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Bona Nova";src:url(../fonts/bona-nova-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(../fonts/anek-latin-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Anek Bangla";src:url(../fonts/anek-bangla-bengali-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:"Amiri";src:url(../fonts/amiri-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Amiri";src:url(../fonts/amiri-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+
+@theme{
+  --color-paper:#fdf8ea;
+  --color-ink:#150a40;
+  --color-velvet:#9c100d;
+  --color-rosewood:#351310;
+  --color-amber:#d9952f;
+  --font-display:"Bona Nova","Amiri",Georgia,serif;
+  --font-body:"Anek Latin","Anek Bangla","Amiri",system-ui,sans-serif;
+  --font-arabic:"Amiri",serif;
+}
+
+@layer base{
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--font-body);background:var(--color-paper);color:var(--color-ink);font-size:1.125rem;line-height:1.55}
+  h1,h2,h3{font-family:var(--font-display);font-weight:400;text-wrap:balance}
+  button,a{cursor:pointer}
+  :focus-visible{outline:3px solid var(--color-amber);outline-offset:4px;border-radius:2px}
+  ::selection{background:var(--color-velvet);color:var(--color-paper)}
+}
+
+@layer components{
+  .h-section{font-size:clamp(2.5rem,5.4vw,5rem);line-height:1.02;letter-spacing:-.015em}
+  .link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+  .link:hover{text-decoration-thickness:2px}
+
+  /* Header slides away going down the page, returns going up */
+  .site-head{transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s}
+  .site-head.is-away{transform:translateY(-110%)}
+  .site-head.is-solid{background:var(--color-paper)}
+  .site-head:focus-within{transform:none}
+
+  /* Hero: the canvas draws the logo, the SVG stays as the fallback */
+  .has-smoke .mark-fallback{opacity:0;transition:opacity .12s}
+  .has-smoke .is-settled .mark-fallback{opacity:1;transition:opacity .5s}
+
+  /* Chest */
+  .chest-window{clip-path:inset(var(--lid,0%) var(--side,0%) var(--lid,0%) var(--side,0%))}
+  .spot{position:absolute;width:4.5rem;height:4.5rem;margin:-2.25rem 0 0 -2.25rem;border-radius:50%;display:grid;place-items:center}
+  .spot::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:var(--color-paper);box-shadow:0 0 0 1px rgb(21 10 64/.5);transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1),background-color .4s,box-shadow .4s}
+  .spot:hover::before{width:1.3rem;height:1.3rem}
+  .spot[aria-pressed=true]::before{width:4.2rem;height:4.2rem;background:transparent;box-shadow:0 0 0 2px var(--color-paper),0 0 0 3px rgb(21 10 64/.4)}
+
+  /* Hadith is uncovered right to left, the way it is written */
+  .written{--w:114%;mask-image:linear-gradient(to left,#000 calc(var(--w) - 14%),transparent var(--w));-webkit-mask-image:linear-gradient(to left,#000 calc(var(--w) - 14%),transparent var(--w))}
+
+  /* Scent names: the drop fills with that oil when chosen */
+  .scent{--fill:0;display:inline-flex;align-items:center;gap:.42em;text-align:left;font-family:var(--font-display);font-size:clamp(1.6rem,2.9vw,2.6rem);line-height:1.15;padding:.2em 0}
+  .scent svg{width:.62em;height:.86em;flex:none;overflow:visible}
+  .scent .oil{fill:var(--oil);transform:translateY(calc((1 - var(--fill))*32px));transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+  .scent .rim{fill:none;stroke:currentColor;stroke-width:1.6}
+  .scent:hover{--fill:.4}
+  .scent[aria-pressed=true]{--fill:1}
+  .scent span{background:linear-gradient(currentColor,currentColor) 0 96%/0 1.5px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
+  .scent[aria-pressed=true] span{background-size:100% 1.5px}
+
+  .family-photo{transition:clip-path 1s cubic-bezier(.7,0,.2,1);clip-path:inset(100% 0 0 0)}
+  .family-photo.is-on{clip-path:inset(0)}
+  .family-photo.was-on{clip-path:inset(0);transition:none}
+
+  .add{border-radius:999px;border:1.5px solid currentColor;padding:.5rem 1.15rem .4rem;line-height:1.3;white-space:nowrap;transition:background-color .25s,color .25s}
+  .add::before{content:"Add to list"}
+  .add[aria-pressed=true]::before{content:"On your list"}
+  .on-dark.add:hover,.on-dark.add[aria-pressed=true]{background:var(--color-paper);color:var(--color-ink)}
+  .on-light.add:hover,.on-light.add[aria-pressed=true]{background:var(--color-ink);color:var(--color-paper)}
+
+  .has-list #chest > .sticky{padding-bottom:4.5rem}
+  .order-bar{transform:translateY(120%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+  .order-bar.is-open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
